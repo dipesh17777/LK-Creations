@@ -8,27 +8,58 @@ const initialProducts = [
     { id: 7, name: "Tinted Mineral Sunscreen", price: 45.00, image: "product_7.png", discount: false },
     { id: 8, name: "AuraSun Lip Balm SPF 30", price: 12.00, image: "product_8.png", discount: false },
     { id: 9, name: "Travel Size Sunscreen Set", price: 30.00, image: "product_9.png", discount: true },
-    { id: 10, name: "AuraSun Glow Oil SPF 40", price: 48.00, image: "product_10.png", discount: false }
+    { id: 10, name: "AuraSun Glow Oil SPF 40", price: 48.00, image: "product_10.png", discount: false },
+    { id: 11, name: "Custom Printed Paper Bags", price: 18.00, image: "product_5.png", discount: false },
+    { id: 12, name: "Eco-Friendly Tote Bags", price: 22.00, image: "product_6.png", discount: true },
+    { id: 13, name: "Promotional Gift Bags", price: 26.00, image: "product_7.png", discount: false },
+    { id: 14, name: "Luxury Event Bags", price: 30.00, image: "product_8.png", discount: false }
 ];
 
-function initializeStorage() {
-    if (!localStorage.getItem('products')) {
-        localStorage.setItem('products', JSON.stringify(initialProducts));
+async function initializeStorage() {
+    const storedProducts = readLegacyValue('products') || [];
+    const existingProducts = storedProducts.length ? storedProducts : initialProducts;
+    const mergedProducts = [...existingProducts];
+    let hasNewProducts = false;
+
+    initialProducts.forEach((defaultProduct) => {
+        if (!mergedProducts.some((product) => product.id === defaultProduct.id)) {
+            mergedProducts.push(defaultProduct);
+            hasNewProducts = true;
+        }
+    });
+
+    if (!storedProducts.length || hasNewProducts) {
+        await setStoredValue('products', mergedProducts);
+        localStorage.setItem('products', JSON.stringify(mergedProducts));
     }
-    if (!localStorage.getItem('users')) {
+
+    const users = await getStoredValue('users', readLegacyValue('users') || []);
+    if (users && !users.length) {
+        await setStoredValue('users', []);
         localStorage.setItem('users', JSON.stringify([]));
     }
-    if (!localStorage.getItem('cart')) {
-        localStorage.setItem('cart', JSON.stringify([]));
+
+    const cart = await getStoredValue('cart', readLegacyValue('cart') || []);
+    if (cart !== null) {
+        await setStoredValue('cart', cart);
+        localStorage.setItem('cart', JSON.stringify(cart));
     }
-    if (!localStorage.getItem('orders')) {
-        localStorage.setItem('orders', JSON.stringify([]));
+
+    const orders = await getStoredValue('orders', readLegacyValue('orders') || []);
+    if (orders !== null) {
+        await setStoredValue('orders', orders);
+        localStorage.setItem('orders', JSON.stringify(orders));
+    }
+
+    const currentUserValue = await getStoredValue('currentUser', readLegacyValue('currentUser'));
+    if (currentUserValue) {
+        localStorage.setItem('currentUser', JSON.stringify(currentUserValue));
     }
 }
 
 initializeStorage();
 
-let currentUser = JSON.parse(localStorage.getItem('currentUser'));
+let currentUser = readLegacyValue('currentUser');
 
 function getCart() {
     return JSON.parse(localStorage.getItem('cart')) || [];
@@ -36,6 +67,7 @@ function getCart() {
 
 function saveCart(cart) {
     localStorage.setItem('cart', JSON.stringify(cart));
+    setStoredValue('cart', cart);
 }
 
 function getOrders() {
@@ -44,6 +76,7 @@ function getOrders() {
 
 function saveOrders(orders) {
     localStorage.setItem('orders', JSON.stringify(orders));
+    setStoredValue('orders', orders);
 }
 
 function getDiscountedPrice(product) {
@@ -55,6 +88,17 @@ function showMiniFeedback() {
     if (cartIcon) {
         cartIcon.style.transform = 'scale(1.2)';
         setTimeout(() => cartIcon.style.transform = 'scale(1)', 200);
+    }
+}
+
+async function syncCurrentUser(user) {
+    currentUser = user;
+    if (user) {
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        await setStoredValue('currentUser', user);
+    } else {
+        localStorage.removeItem('currentUser');
+        await removeStoredValue('currentUser');
     }
 }
 
@@ -125,57 +169,71 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('auth-message').innerText = '';
     });
 
-    document.getElementById('register-form').addEventListener('submit', (e) => {
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const name = document.getElementById('reg-name').value;
-        const email = document.getElementById('reg-email').value;
+        const name = document.getElementById('reg-name').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
         const password = document.getElementById('reg-password').value;
 
-        const users = JSON.parse(localStorage.getItem('users')) || [];
-        if (users.find((u) => u.email === email)) {
-            document.getElementById('auth-message').innerText = 'Email already exists!';
-            return;
-        }
+        try {
+            const response = await fetch('/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, password })
+            });
+            const data = await response.json();
 
-        const newUser = { name, email, password, role: 'customer', joinDate: new Date().toLocaleDateString() };
-        users.push(newUser);
-        localStorage.setItem('users', JSON.stringify(users));
+            if (!response.ok) {
+                throw new Error(data.error || 'Registration failed');
+            }
 
-        currentUser = newUser;
-        localStorage.setItem('currentUser', JSON.stringify(currentUser));
-        setupAuthUI();
-        authModal.classList.add('hidden');
-    });
-
-    document.getElementById('login-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const email = document.getElementById('login-email').value;
-        const password = document.getElementById('login-password').value;
-
-        const users = JSON.parse(localStorage.getItem('users')) || [];
-        const user = users.find((u) => u.email === email && u.password === password);
-
-        if (email === 'admin@aurasun.com' && password === 'admin') {
-            window.location.href = 'admin.html';
-            return;
-        }
-
-        if (user) {
-            currentUser = user;
-            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            await syncCurrentUser(data);
             setupAuthUI();
             authModal.classList.add('hidden');
-        } else {
-            document.getElementById('auth-message').innerText = 'Invalid credentials!';
+            setAuthMessage('Account created successfully.', false);
+        } catch (error) {
+            setAuthMessage(error.message || 'Registration failed.');
+        }
+    });
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        try {
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Login failed');
+            }
+
+            if (data.role === 'admin') {
+                await syncCurrentUser(data);
+                window.location.href = 'admin.html';
+                return;
+            }
+
+            await syncCurrentUser(data);
+            setupAuthUI();
+            authModal.classList.add('hidden');
+            setAuthMessage('Signed in successfully.', false);
+        } catch (error) {
+            setAuthMessage(error.message || 'Invalid credentials!');
         }
     });
 
     document.getElementById('logout-btn').addEventListener('click', () => {
-        currentUser = null;
-        localStorage.removeItem('currentUser');
-        setupAuthUI();
-        renderUserOrders();
-        profileModal.classList.add('hidden');
+        syncCurrentUser(null).then(() => {
+            setupAuthUI();
+            renderUserOrders();
+            profileModal.classList.add('hidden');
+        });
     });
 
     document.getElementById('checkout-btn').addEventListener('click', openPaymentModal);
@@ -194,36 +252,51 @@ function setupAuthUI() {
     }
 }
 
-function renderProducts() {
-    const products = JSON.parse(localStorage.getItem('products')) || [];
-    const container = document.getElementById('product-list');
-    if (!container) return;
+function setAuthMessage(message, isSuccess = false) {
+    const messageElement = document.getElementById('auth-message');
+    if (!messageElement) return;
+    messageElement.innerText = message;
+    messageElement.style.color = isSuccess ? '#166534' : '#EF4444';
+}
 
-    container.innerHTML = '';
+async function renderProducts() {
+    try {
+        const response = await fetch('/api/products');
+        const products = await response.json();
+        const container = document.getElementById('product-list');
+        if (!container) return;
 
-    products.forEach((p) => {
-        const discountedPrice = getDiscountedPrice(p);
+        container.innerHTML = '';
 
-        container.innerHTML += `
-            <div class="product-card">
-                ${p.discount ? '<div class="badge-discount">80% OFF</div>' : ''}
-                <div class="product-img-wrapper">
-                    <img src="assets/images/${p.image}" alt="${p.name}">
-                </div>
-                <div class="product-info">
-                    <h3 class="product-title">${p.name}</h3>
-                    <div class="product-price">
-                        ₹${discountedPrice}
-                        ${p.discount ? `<span class="old-price">₹${p.price.toFixed(2)}</span>` : ''}
+        localStorage.setItem('products', JSON.stringify(products));
+        setStoredValue('products', products);
+
+        products.forEach((p) => {
+            const discountedPrice = getDiscountedPrice(p);
+
+            container.innerHTML += `
+                <div class="product-card">
+                    ${p.discount ? '<div class="badge-discount">80% OFF</div>' : ''}
+                    <div class="product-img-wrapper">
+                        <img src="assets/images/${p.image}" alt="${p.name}">
                     </div>
-                    <button class="btn btn-primary full-width" onclick="addToCart(${p.id})">
-                        <i data-lucide="shopping-cart"></i> Buy Now
-                    </button>
+                    <div class="product-info">
+                        <h3 class="product-title">${p.name}</h3>
+                        <div class="product-price">
+                            ₹${discountedPrice}
+                            ${p.discount ? `<span class="old-price">₹${p.price.toFixed(2)}</span>` : ''}
+                        </div>
+                        <button class="btn btn-primary full-width" onclick="addToCart(${p.id})">
+                            <i data-lucide="shopping-cart"></i> Buy Now
+                        </button>
+                    </div>
                 </div>
-            </div>
-        `;
-    });
-    lucide.createIcons();
+            `;
+        });
+        lucide.createIcons();
+    } catch (error) {
+        console.error('Failed to load products:', error);
+    }
 }
 
 window.addToCart = function(id) {
@@ -326,7 +399,7 @@ function openPaymentModal() {
     paymentModal.classList.remove('hidden');
 }
 
-function finalizeOrder() {
+async function finalizeOrder() {
     const cart = getCart();
     const paymentModal = document.getElementById('payment-modal');
     const cartModal = document.getElementById('cart-modal');
@@ -364,6 +437,23 @@ function finalizeOrder() {
     const orders = getOrders();
     orders.unshift(order);
     saveOrders(orders);
+
+    try {
+        await fetch('/api/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                customerName: currentUser.name,
+                customerEmail: currentUser.email,
+                items: cart.map((item) => ({ name: item.name, quantity: item.quantity, price: item.discount ? item.price * 0.2 : item.price })),
+                total: Number(total.toFixed(2)),
+                createdAt: new Date().toLocaleString(),
+                status: 'Completed'
+            })
+        });
+    } catch (error) {
+        console.warn('Order sync failed:', error);
+    }
 
     saveCart([]);
     renderCart();

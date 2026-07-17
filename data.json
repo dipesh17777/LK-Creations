@@ -1,0 +1,137 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Customise Printed Bags",
+      "price": 35,
+      "image": "product_1.png",
+      "discount": false
+    },
+    {
+      "id": 2,
+      "name": "SolarShield Spray Sunscreen",
+      "price": 28,
+      "image": "product_2.png",
+      "discount": true
+    },
+    {
+      "id": 3,
+      "name": "AuraSun Kids Sunscreen Tube",
+      "price": 25,
+      "image": "product_3.png",
+      "discount": false
+    },
+    {
+      "id": 4,
+      "name": "Sensitive Skin Face Sunscreen",
+      "price": 42,
+      "image": "product_4.png",
+      "discount": false
+    },
+    {
+      "id": 5,
+      "name": "AuraSun Sport Sunscreen Stick",
+      "price": 22,
+      "image": "product_5.png",
+      "discount": false
+    },
+    {
+      "id": 6,
+      "name": "After Sun Aloe Vera Gel",
+      "price": 18,
+      "image": "product_6.png",
+      "discount": true
+    },
+    {
+      "id": 7,
+      "name": "Tinted Mineral Sunscreen",
+      "price": 45,
+      "image": "product_7.png",
+      "discount": false
+    },
+    {
+      "id": 8,
+      "name": "AuraSun Lip Balm SPF 30",
+      "price": 12,
+      "image": "product_8.png",
+      "discount": false
+    },
+    {
+      "id": 9,
+      "name": "Travel Size Sunscreen Set",
+      "price": 30,
+      "image": "product_9.png",
+      "discount": true
+    },
+    {
+      "id": 10,
+      "name": "AuraSun Glow Oil SPF 40",
+      "price": 48,
+      "image": "product_10.png",
+      "discount": false
+    },
+    {
+      "id": 11,
+      "name": "Custom Printed Paper Bags",
+      "price": 18,
+      "image": "product_5.png",
+      "discount": false
+    },
+    {
+      "id": 12,
+      "name": "Eco-Friendly Tote Bags",
+      "price": 22,
+      "image": "product_6.png",
+      "discount": true
+    },
+    {
+      "id": 13,
+      "name": "Promotional Gift Bags",
+      "price": 26,
+      "image": "product_7.png",
+      "discount": false
+    },
+    {
+      "id": 14,
+      "name": "Luxury Event Bags",
+      "price": 30,
+      "image": "product_8.png",
+      "discount": false
+    }
+  ],
+  "users": [
+    {
+      "id": 1784295724710,
+      "name": "Admin",
+      "email": "admin@aurasun.com",
+      "password": "admin",
+      "role": "admin",
+      "join_date": "17/7/2026"
+    },
+    {
+      "id": 1784295952948,
+      "name": "Heena Shaikh",
+      "email": "heena@gmail.com",
+      "password": "$2b$10$74yc4otvucXNdB9LG0oHBeMFrRLq1iX4Z9iUmedVArMsVrf8M3eO.",
+      "role": "customer",
+      "join_date": "17/7/2026"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1784295960128,
+      "customer_name": "Heena Shaikh",
+      "customer_email": "heena@gmail.com",
+      "items": [
+        {
+          "name": "Customise Printed Bags",
+          "quantity": 1,
+          "price": 35
+        }
+      ],
+      "total": 35,
+      "created_at": "7/17/2026, 7:16:00 PM",
+      "status": "Completed"
+    }
+  ]
+}

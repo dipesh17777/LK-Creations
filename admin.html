@@ -112,12 +112,13 @@
         </section>
     </main>
 
-    <!-- Add Product Modal -->
+    <!-- Add/Edit Product Modal -->
     <div id="product-modal" class="modal hidden">
         <div class="modal-content glass">
             <button class="close-btn" id="close-product-modal"><i data-lucide="x"></i></button>
-            <h2>Add New Product</h2>
+            <h2 id="product-modal-title">Add New Product</h2>
             <form id="add-product-form" class="auth-form">
+                <input type="hidden" id="prod-id">
                 <input type="text" id="prod-name" placeholder="Product Name" required>
                 <input type="number" id="prod-price" placeholder="Price (₹)" step="0.01" required>
                 <input type="text" id="prod-image" placeholder="Image Name (e.g. product_1.png)" required>
@@ -129,6 +130,7 @@
         </div>
     </div>
 
+    <script src="js/db.js"></script>
     <script src="js/admin.js"></script>
     <script>
         lucide.createIcons();
