@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraSun Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="admin-body">
+
+    <!-- Admin Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">AuraSun Admin</div>
+        <nav class="admin-nav">
+            <a href="#" class="active" data-target="dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+            <a href="#" data-target="products"><i data-lucide="package"></i> Products</a>
+            <a href="#" data-target="orders"><i data-lucide="shopping-bag"></i> Orders</a>
+            <a href="#" data-target="users"><i data-lucide="users"></i> Users</a>
+            <a href="index.html"><i data-lucide="store"></i> Back to Store</a>
+        </nav>
+    </aside>
+
+    <!-- Admin Main Content -->
+    <main class="admin-content">
+        <header class="admin-header">
+            <h2>Dashboard</h2>
+            <div class="admin-profile">
+                <span>Admin User</span>
+                <i data-lucide="user-circle"></i>
+            </div>
+        </header>
+
+        <section id="dashboard" class="admin-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i data-lucide="dollar-sign"></i>
+                    <div>
+                        <h3>Total Sales</h3>
+                        <p class="value" id="stat-sales">₹0.00</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i data-lucide="shopping-cart"></i>
+                    <div>
+                        <h3>Orders</h3>
+                        <p class="value" id="stat-orders">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i data-lucide="users"></i>
+                    <div>
+                        <h3>Total Users</h3>
+                        <p class="value" id="stat-users">0</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recent-activity">
+                <h3>Recent Activity</h3>
+                <div id="recent-activity-list">No recent activity yet. Store is ready.</div>
+            </div>
+        </section>
+
+        <section id="products" class="admin-section">
+            <div class="section-header">
+                <h2>Manage Products</h2>
+                <button id="add-product-btn" class="btn btn-primary"><i data-lucide="plus"></i> Add Product</button>
+            </div>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Discount</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-product-list">
+                    <!-- Products injected here via JS -->
+                </tbody>
+            </table>
+        </section>
+
+        <section id="orders" class="admin-section">
+            <div class="section-header">
+                <h2>Customer Orders</h2>
+            </div>
+            <div id="admin-order-list" class="order-list"></div>
+        </section>
+
+        <section id="users" class="admin-section">
+            <div class="section-header">
+                <h2>Registered Users</h2>
+            </div>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Join Date</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-user-list">
+                    <!-- Users injected here via JS -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Add Product Modal -->
+    <div id="product-modal" class="modal hidden">
+        <div class="modal-content glass">
+            <button class="close-btn" id="close-product-modal"><i data-lucide="x"></i></button>
+            <h2>Add New Product</h2>
+            <form id="add-product-form" class="auth-form">
+                <input type="text" id="prod-name" placeholder="Product Name" required>
+                <input type="number" id="prod-price" placeholder="Price (₹)" step="0.01" required>
+                <input type="text" id="prod-image" placeholder="Image Name (e.g. product_1.png)" required>
+                <label style="display:flex; align-items:center; gap: 10px;">
+                    <input type="checkbox" id="prod-discount"> 80% Off
+                </label>
+                <button type="submit" class="btn btn-primary full-width">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

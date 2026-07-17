@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraSun - Premium Sun Protection</title>
+    <meta name="description" content="Discover premium, skin-loving sunscreen products with AuraSun.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">AuraSun</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#shop">Shop All</a>
+            <a href="#about">Our Story</a>
+        </nav>
+        <div class="nav-actions">
+            <button id="auth-btn" class="icon-btn"><i data-lucide="user"></i></button>
+            <button id="cart-btn" class="icon-btn">
+                <i data-lucide="shopping-bag"></i>
+                <span id="cart-count" class="badge">0</span>
+            </button>
+            <div class="menu-container">
+                <button id="menu-btn" class="icon-btn"><i data-lucide="menu"></i></button>
+                <div id="dropdown-menu" class="dropdown hidden glass">
+                    <a href="#" id="admin-login-btn">Admin Login</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Glow Responsibly.</h1>
+            <p>Premium sun protection that feels like skincare. No white cast, just radiance.</p>
+            <a href="#shop" class="btn btn-primary">Shop The Collection</a>
+        </div>
+        <div class="hero-image">
+            <img src="assets/images/product_4.png" alt="AuraSun Premium Products">
+            <div class="blob"></div>
+        </div>
+    </section>
+
+    <!-- Promotional Banner -->
+    <section class="promo-banner">
+        <div class="promo-content">
+            <h2>Summer Clearance Sale!</h2>
+            <p>Get up to <span>80% OFF</span> on selected sunscreens.</p>
+            <p class="promo-timer">Offer ends in: 12:45:30</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="shop" class="products">
+        <h2 class="section-title">Our Bestsellers</h2>
+        <div class="product-grid" id="product-list">
+            <!-- Products injected here via JS -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="brand">
+                <h3>AuraSun</h3>
+                <p>Protecting your glow since 2026.</p>
+            </div>
+            <div class="links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-content glass">
+            <button class="close-btn" id="close-auth"><i data-lucide="x"></i></button>
+            <div class="tabs">
+                <button class="tab active" id="tab-login">Login</button>
+                <button class="tab" id="tab-register">Register</button>
+            </div>
+            
+            <form id="login-form" class="auth-form">
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary full-width">Login</button>
+            </form>
+
+            <form id="register-form" class="auth-form hidden">
+                <input type="text" id="reg-name" placeholder="Full Name" required>
+                <input type="email" id="reg-email" placeholder="Email" required>
+                <input type="password" id="reg-password" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary full-width">Register</button>
+            </form>
+            <p id="auth-message" class="message"></p>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal hidden">
+        <div class="modal-content glass cart-container">
+            <button class="close-btn" id="close-cart"><i data-lucide="x"></i></button>
+            <h2>Your Cart</h2>
+            <div id="cart-items">
+                <!-- Cart items injected here -->
+            </div>
+            <div class="cart-summary">
+                <h3>Total: ₹<span id="cart-total">0.00</span></h3>
+                <div class="cart-actions">
+                    <button class="btn btn-secondary full-width" id="clear-cart-btn">Clear Cart</button>
+                    <button class="btn btn-primary full-width" id="checkout-btn">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal hidden">
+        <div class="modal-content glass payment-container">
+            <button class="close-btn" id="close-payment"><i data-lucide="x"></i></button>
+            <h2>Complete Payment</h2>
+            <p class="payment-subtitle">Pay securely with UPI through Google Pay.</p>
+            <div class="payment-option active">
+                <i data-lucide="wallet"></i>
+                <span>Google Pay UPI</span>
+            </div>
+            <div class="payment-qr" aria-label="Google Pay QR code">
+                <svg viewBox="0 0 220 220" role="img" aria-label="QR code placeholder">
+                    <rect width="220" height="220" rx="18" fill="#ffffff"></rect>
+                    <rect x="24" y="24" width="64" height="64" fill="#111827"></rect>
+                    <rect x="40" y="40" width="32" height="32" fill="#ffffff"></rect>
+                    <rect x="132" y="24" width="64" height="64" fill="#111827"></rect>
+                    <rect x="148" y="40" width="32" height="32" fill="#ffffff"></rect>
+                    <rect x="24" y="132" width="64" height="64" fill="#111827"></rect>
+                    <rect x="40" y="148" width="32" height="32" fill="#ffffff"></rect>
+                    <rect x="108" y="108" width="20" height="20" fill="#111827"></rect>
+                    <rect x="132" y="132" width="20" height="20" fill="#111827"></rect>
+                    <rect x="160" y="132" width="20" height="20" fill="#111827"></rect>
+                    <rect x="188" y="132" width="8" height="8" fill="#111827"></rect>
+                    <rect x="108" y="160" width="20" height="20" fill="#111827"></rect>
+                    <rect x="160" y="160" width="20" height="20" fill="#111827"></rect>
+                    <rect x="188" y="160" width="8" height="8" fill="#111827"></rect>
+                    <rect x="108" y="188" width="20" height="20" fill="#111827"></rect>
+                    <rect x="132" y="188" width="20" height="20" fill="#111827"></rect>
+                    <rect x="160" y="188" width="20" height="20" fill="#111827"></rect>
+                </svg>
+            </div>
+            <p class="upi-id">UPI ID: aurasun@okicici</p>
+            <button class="btn btn-primary full-width" id="confirm-payment-btn">Pay ₹<span id="payment-total">0.00</span></button>
+        </div>
+    </div>
+
+    <!-- User Profile Modal (When logged in) -->
+    <div id="profile-modal" class="modal hidden">
+         <div class="modal-content glass">
+            <button class="close-btn" id="close-profile"><i data-lucide="x"></i></button>
+            <h2>Welcome, <span id="user-name-display"></span>!</h2>
+            <div id="user-orders" class="profile-orders"></div>
+            <button id="logout-btn" class="btn btn-secondary full-width">Logout</button>
+         </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
